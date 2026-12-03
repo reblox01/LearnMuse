@@ -30,6 +30,7 @@ sources:
       - learnmuse-community
       - learnmuse-journey
       - confirm-ambiguous-reference
+      - honest-delivery
     repo: https://github.com/reblox01/LearnMuse.git
     kind: self
     check: git-head

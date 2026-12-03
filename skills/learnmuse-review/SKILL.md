@@ -153,7 +153,14 @@ given second-opinion access (Claude or GPT) and asked for the review,
 run it before closing. When two reviewers are in flight, wait for both
 verdicts before starting fixes, so one fix round covers both. Share
 only the design or plan files, never secrets, credentials, or private
-data, and only for the exact share the user asked for. When files are
+data, and only for the exact share the user asked for. When the
+review's job is to catch gaps or improvements across a whole tool,
+share the whole tool, not a sliced diff: a diff alone cannot prove
+live execution and cannot show what the diff leaves out. Give the
+reviewer the repo link or the full package plus the brief, and ask it
+to confirm it received and read all of it before it reviews. A
+diff-only review is for checking a specific change, not for finding
+what is missing. When files are
 attached or pasted as text, ask the reviewer to confirm it received
 and read all of them before it reviews: an attachment the reviewer
 never read, or a paste that interleaved, produces findings on a
@@ -163,7 +170,16 @@ check the boundary lines match, and never reconstruct a part's tail
 from memory. If the reviewer says a part looks truncated, re-verify
 the part against the source (byte-identity, line count) before
 re-sending anything: a part that checks out is complete, and
-re-pasting it blindly wastes the reviewer's context. Apply the findings as fixes to the design, then
+re-pasting it blindly wastes the reviewer's context. The same check
+applies when the browser cannot read files and the contents go through
+the task in batches instead: slice each batch verbatim from the file and
+check its first and last lines and its line count before sending it, and
+if a batch turns out corrupted, re-send it in full with an explicit
+instruction to discard the bad copy entirely. On a retry of a
+multi-part paste, check what already landed in the reviewer's chat
+first and paste only the missing parts: a part that already landed is
+not pasted again, and a part whose landing is unconfirmed is checked
+before it is re-sent. Apply the findings as fixes to the design, then
 run a second round to confirm the fixes and catch what the first
 round missed. Check each finding against the real code before fixing
 it: a finding about a file the reviewer never saw may rest on a wrong
@@ -176,8 +192,26 @@ fresh chat and send a focused diff instead of re-pasting the full pack.
 When the reviewer channel is blocked, a wiped browser session or a
 human check that never clears, park the review, report it once, and
 restart only after the user signs in: do not burn retries in a loop
-while the channel is down. The external review advises; it never
-approves an install, commit, push, or tag.
+while the channel is down. A free-limit block is different from a
+blocked channel: it resets on its own at a known time. When a reviewer
+is blocked only by a free-tier message limit, set a reminder for when
+the limit lifts and retry then, without waiting for the user's
+permission; report the retry once. A wiped session or a human check
+that never clears does not reset on its own, so that case stays parked
+until the user signs in. A sign-in link with a short expiry is a
+timing problem, not a broken channel: if the link lives 10 minutes
+and the email fetch takes about 11, the link is stale before it can
+be used. Request the link only when the browser is ready to consume
+it at once, and if the link route keeps expiring, switch to the SSO
+or Continue with Google route instead of requesting another link.
+The external review advises; it never
+approves an install, commit, push, or tag. When the user asks for an
+honest discussion with another model about an idea or a plan, not a
+verdict on a finished design, default to a live multi-round debate:
+press the weak points, report what the other model concedes, and bring
+back the exchange. A single read-and-summarize, or one light question,
+is not a discussion. Say up front that the debate is running, so the
+user does not have to push for depth while it is already in flight.
 
 ## Preference order
 
