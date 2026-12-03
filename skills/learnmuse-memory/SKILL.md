@@ -141,6 +141,24 @@ the rest. To remove an entry that is no longer true, remove
 it and log the removal. Never rewrite a whole entry to fix
 one fact: that wipes the other facts in a multi-fact entry.
 
+## Enroll checkable facts at write time
+
+When a memory entry records a fact that will need
+re-checking later, a deadline, a recurring check, a
+number that must still hold, a claim that decays,
+the same write carries its check: what to re-check
+it against, and when (the trigger). One clause in
+the entry, not a separate record. A fact with a
+distant trigger and no check attached is unenrolled,
+and unenrolled facts are exactly the ones the
+verifier never sees.
+
+What slips through is caught by the review: on a
+review, flag a fact recorded without a check that
+qualifies for one, and propose enrolling it. The
+proposal only proposes; enrollment takes the user's
+yes, the same as any other memory write.
+
 ## Session search
 
 Beyond the two stores, recall past conversations with
