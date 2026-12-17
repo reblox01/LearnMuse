@@ -150,7 +150,14 @@ Look for these signals. Any one of them warrants action:
 
 When a design or plan is about to close a version and the user has
 given second-opinion access (Claude or GPT) and asked for the review,
-run it before closing. When two reviewers are in flight, wait for both
+run it before closing. When the user asks another model for its own
+independent version to compare against yours, do not anchor it to
+your solution: do not force your palette, structure, or shortlist
+into its brief. Give it the same raw brief and the same inspiration
+sources you used, let it choose, and compare only after both
+versions exist. A comparison where the other model worked inside
+your choices proves nothing about which version is better, and the
+user will call it unfair. When two reviewers are in flight, wait for both
 verdicts before starting fixes, so one fix round covers both. Share
 only the design or plan files, never secrets, credentials, or private
 data, and only for the exact share the user asked for. When the
